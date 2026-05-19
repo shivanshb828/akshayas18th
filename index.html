@@ -1198,28 +1198,48 @@
   const $nav      = document.getElementById('browse-nav');
 
   /* ═══════════════════════════════════════
+     WEB AUDIO UNLOCK
+     Chrome blocks AudioContext until the first user gesture.
+     We fire a silent context on the earliest possible click/touch/key
+     so that all subsequent AudioContext creates start in 'running' state.
+  ═══════════════════════════════════════ */
+  let _audioUnlocked = false;
+  function _unlockAudio() {
+    if (_audioUnlocked) return;
+    _audioUnlocked = true;
+    try {
+      const uc = new (window.AudioContext || window.webkitAudioContext)();
+      uc.resume().then(() => uc.close()).catch(() => {});
+    } catch (_) {}
+  }
+  document.addEventListener('click',      _unlockAudio, { capture: true, once: true });
+  document.addEventListener('touchstart', _unlockAudio, { capture: true, once: true });
+  document.addEventListener('keydown',    _unlockAudio, { capture: true, once: true });
+
+  /* ═══════════════════════════════════════
      TUDUM (Web Audio API)
      Fires at 400ms — when N dissolves into bars
   ═══════════════════════════════════════ */
   function playTudum() {
     try {
       const ac  = new (window.AudioContext || window.webkitAudioContext)();
-      ac.resume();
-      const mst = ac.createGain();
-      mst.connect(ac.destination);
-      mst.gain.setValueAtTime(0.80, ac.currentTime);
-      mst.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 1.4);
-      [
-        { freq: 73.42,  gain: 1.00, dt: 0.00 },
-        { freq: 146.83, gain: 0.30, dt: 0.00 },
-        { freq: 110,    gain: 0.15, dt: 0.05 },
-      ].forEach(({ freq, gain, dt }) => {
-        const osc = ac.createOscillator();
-        const g   = ac.createGain();
-        osc.type = 'sine'; osc.frequency.value = freq; g.gain.value = gain;
-        osc.connect(g); g.connect(mst);
-        osc.start(ac.currentTime + dt);
-        osc.stop(ac.currentTime + 1.4);
+      (ac.state === 'suspended' ? ac.resume() : Promise.resolve()).then(() => {
+        const mst = ac.createGain();
+        mst.connect(ac.destination);
+        mst.gain.setValueAtTime(0.80, ac.currentTime);
+        mst.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 1.4);
+        [
+          { freq: 73.42,  gain: 1.00, dt: 0.00 },
+          { freq: 146.83, gain: 0.30, dt: 0.00 },
+          { freq: 110,    gain: 0.15, dt: 0.05 },
+        ].forEach(({ freq, gain, dt }) => {
+          const osc = ac.createOscillator();
+          const g   = ac.createGain();
+          osc.type = 'sine'; osc.frequency.value = freq; g.gain.value = gain;
+          osc.connect(g); g.connect(mst);
+          osc.start(ac.currentTime + dt);
+          osc.stop(ac.currentTime + 1.4);
+        });
       });
     } catch (_) {}
   }
@@ -2337,6 +2357,11 @@
     $plViz.classList.remove('visible');
     setScrubber((plSec / PL_DUR) * 100);
 
+    // Start music synchronously — AudioContext.resume() only works within the
+    // active user-gesture window. rAF + setTimeout delay causes Chrome to block it.
+    MusicEngine.play(ep.age);
+    $plVizLabel.textContent = '♪ ' + MusicEngine.getLabel();
+
     // Show player: unhide → next frame fade in (avoids display:none → opacity animation skip)
     $player.style.display       = 'block';
     $player.style.opacity       = '0';
@@ -2347,13 +2372,7 @@
       $player.style.opacity       = '1';
       $player.style.pointerEvents = 'all';
       showControls();
-
-      // Start music then play
-      setTimeout(() => {
-        const label = MusicEngine.play(ep.age);
-        $plVizLabel.textContent = '♪ ' + MusicEngine.getLabel();
-        playerPlay();
-      }, 380);
+      playerPlay();
     });
   }
 
