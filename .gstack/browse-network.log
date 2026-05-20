@@ -1,0 +1,4 @@
+[2026-05-19T03:12:23.921Z] GET file:///Users/shivanshbansal/GitHub/akshayas18th/index.html → 200 (5ms, 116974B)
+[2026-05-19T03:12:23.934Z] GET https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap → 200 (260ms, 16069B)
+[2026-05-19T03:12:24.328Z] GET https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2 → pending (?ms, ?B)
+[2026-05-19T03:12:24.328Z] GET https://fonts.gstatic.com/s/bebasneue/v16/JTUSjIg69CK48gW7PXoo9WlhyyTh89Y.woff2 → pending (?ms, ?B)
