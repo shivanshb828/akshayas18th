@@ -73,6 +73,10 @@
       box-shadow: 0 0 0 0px #fff;
       transition: transform .15s cubic-bezier(.25,.46,.45,.94), box-shadow .15s cubic-bezier(.25,.46,.45,.94);
     }
+    .profile-avatar img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; border-radius: 6px;
+    }
     .profile-avatar::after {
       content: ''; position: absolute; inset: 0; border-radius: inherit;
       background: linear-gradient(148deg,rgba(255,255,255,.15) 0%,rgba(255,255,255,.03) 45%,transparent 100%);
@@ -811,8 +815,8 @@
   <div class="profiles-row">
     <div class="profile-card" id="akshaya-profile" tabindex="0"
          role="button" aria-label="Akshaya's profile">
-      <div class="profile-avatar">✨</div>
-      <span class="profile-label">Akshaya</span>
+      <div class="profile-avatar" id="profile-avatar-img">✨<img src="photos/profile.jpg" alt="akki" onerror="this.style.display='none'"></div>
+      <span class="profile-label">akki 💛</span>
     </div>
   </div>
 </div>
