@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//tmp/akkiphotos/**)",
+      "Read(//tmp/akki-photos/Akki’s Memory lane/**)",
+      "Read(//private/tmp/akki-photos/Akki’s Memory lane/**)",
+      "Bash(mkdir -p /tmp/akki-thumb)",
+      "Read(//private/tmp/akki-photos/**)",
+      "Bash(python3)"
+    ]
+  }
+}
