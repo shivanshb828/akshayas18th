@@ -2072,7 +2072,7 @@
 
     const audios = TRACKS.map(t => {
       const a = new Audio(t.file);
-      a.loop = true; a.preload = 'none';
+      a.loop = true; a.preload = 'auto';
       return a;
     });
 
