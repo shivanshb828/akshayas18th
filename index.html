@@ -2070,99 +2070,74 @@
   });
 
   /* ═══════════════════════════════════════
-     MUSIC ENGINE — 5 synthesized eras
+     MUSIC ENGINE — real MP3 tracks per phase
   ═══════════════════════════════════════ */
   const MusicEngine = (() => {
-    let ac = null, master = null, schedTimer = null;
-    let noteIdx = 0, nextT = 0, era = null, muted = false, vol = 0.8;
+    const TRACKS = [
+      { maxAge:  3, file:'music/phase1.mp3', label:'Somewhere Over the Rainbow' },
+      { maxAge:  7, file:'music/phase2.mp3', label:'Happy' },
+      { maxAge: 11, file:'music/phase3.mp3', label:"Can't Stop the Feeling" },
+      { maxAge: 14, file:'music/phase4.mp3', label:'Sunflower' },
+      { maxAge: 17, file:'music/phase5.mp3', label:'As It Was' },
+      { maxAge: 99, file:'music/phase6.mp3', label:'Never Grow Up' },
+    ];
 
-    const ERAS = {
-      lullaby:   { label:'Lullaby',   type:'sine',     notes:[261,329,392,329],             dur:1.00, vol:.15, atk:.30, rel:.40, layers:[] },
-      whimsical: { label:'Whimsical', type:'triangle', notes:[392,493,587,392,587,493],     dur:.333, vol:.18, atk:.06, rel:.12, layers:[{m:2,v:.3,t:'triangle'}] },
-      upbeat:    { label:'Upbeat',    type:'sine',     notes:[440,554,659,440,659,554,880], dur:.273, vol:.20, atk:.05, rel:.10, layers:[{m:1,v:.08,t:'square'}] },
-      indieteen: { label:'Indie',     type:'sine',     notes:[220,261,329,392,329,261],     dur:.632, vol:.16, atk:.10, rel:.20, layers:[{m:1,v:.05,t:'sawtooth'}] },
-      cinematic: { label:'Cinematic', type:'sine',     notes:[146,185,220,293],             dur:2.40, vol:.22, atk:.80, rel:1.2, layers:[{m:2,v:.3,t:'sine'},{freq:73,v:.1,t:'sine',drone:true}] },
-    };
+    const audios = TRACKS.map(t => {
+      const a = new Audio(t.file);
+      a.loop = true; a.preload = 'none';
+      return a;
+    });
 
-    function forAge(age) {
-      if (age <= 4)  return 'lullaby';
-      if (age <= 8)  return 'whimsical';
-      if (age <= 12) return 'upbeat';
-      if (age <= 15) return 'indieteen';
-      return 'cinematic';
+    let current = null, currentLabel = '', targetVol = 0.8, fadeTimer = null;
+
+    function fade(audio, toVol, ms, onDone) {
+      clearInterval(fadeTimer);
+      const steps = 20, iv = ms / steps, start = audio.volume, delta = (toVol - start) / steps;
+      let i = 0;
+      fadeTimer = setInterval(() => {
+        i++;
+        audio.volume = Math.max(0, Math.min(1, start + delta * i));
+        if (i >= steps) { clearInterval(fadeTimer); audio.volume = toVol; if (onDone) onDone(); }
+      }, iv);
     }
 
-    function note(freq, t0, dur, type, gain, atk, rel) {
-      const g = ac.createGain();
-      g.connect(master);
-      g.gain.setValueAtTime(0, t0);
-      g.gain.linearRampToValueAtTime(gain, t0 + atk);
-      g.gain.setValueAtTime(gain, Math.max(t0 + atk + 0.01, t0 + dur - rel));
-      g.gain.linearRampToValueAtTime(0, t0 + dur);
-      const o = ac.createOscillator();
-      o.type = type; o.frequency.value = freq;
-      o.connect(g); o.start(t0); o.stop(t0 + dur + 0.05);
-    }
-
-    function sched() {
-      if (!ac || muted || !era) return;
-      const e = ERAS[era];
-      while (nextT < ac.currentTime + 0.5) {
-        const f = e.notes[noteIdx % e.notes.length];
-        note(f, nextT, e.dur + e.rel * .5, e.type, 1.0, e.atk, e.rel);
-        e.layers.forEach(l => {
-          if (l.drone) { if (noteIdx === 0) note(l.freq, nextT, e.dur * e.notes.length * 3, l.t, l.v, e.atk * 2, e.rel * 2); }
-          else note(f * (l.m || 1), nextT, e.dur + e.rel * .5, l.t, l.v, e.atk, e.rel);
-        });
-        noteIdx = (noteIdx + 1) % e.notes.length;
-        nextT += e.dur;
-      }
-      schedTimer = setTimeout(sched, 90);
-    }
+    function indexFor(age) { return TRACKS.findIndex(t => age <= t.maxAge); }
 
     return {
       play(age) {
         this.stop();
-        era = forAge(age); muted = false;
-        try {
-          ac = new (window.AudioContext || window.webkitAudioContext)();
-          master = ac.createGain(); master.connect(ac.destination);
-          master.gain.setValueAtTime(0, ac.currentTime);
-          master.gain.linearRampToValueAtTime(ERAS[era].vol * vol, ac.currentTime + 1.2);
-          noteIdx = 0; nextT = ac.currentTime + 0.05;
-          // Resume in case browser auto-suspended the context (Chrome autoplay policy)
-          (ac.state === 'suspended' ? ac.resume() : Promise.resolve()).then(() => sched());
-        } catch (_) {}
-        return ERAS[era].label;
+        const idx = indexFor(age);
+        if (idx < 0) return '';
+        const audio = audios[idx];
+        currentLabel = TRACKS[idx].label;
+        current = audio;
+        audio.volume = 0;
+        audio.currentTime = 0;
+        audio.play().catch(() => {});
+        fade(audio, targetVol, 1200);
+        return currentLabel;
       },
       stop() {
-        clearTimeout(schedTimer);
-        const _ac = ac, _master = master;
-        ac = null; master = null; era = null; muted = false;
-        if (_master && _ac) {
-          try { _master.gain.setValueAtTime(_master.gain.value, _ac.currentTime); _master.gain.linearRampToValueAtTime(0, _ac.currentTime + 0.8); } catch (_) {}
-        }
-        setTimeout(() => { try { if (_ac) _ac.close(); } catch (_) {} }, 900);
+        if (!current) return;
+        const a = current; current = null;
+        fade(a, 0, 800, () => { a.pause(); a.currentTime = 0; });
       },
       pause() {
-        if (!ac || muted) return; muted = true; clearTimeout(schedTimer);
-        try { master.gain.setValueAtTime(master.gain.value, ac.currentTime); master.gain.linearRampToValueAtTime(0, ac.currentTime + 0.25); } catch (_) {}
+        if (!current || current.paused) return;
+        fade(current, 0, 250, () => { if (current) current.pause(); });
       },
       resume() {
-        if (!ac || !muted || !era) return; muted = false;
-        try { master.gain.setValueAtTime(0, ac.currentTime); master.gain.linearRampToValueAtTime(ERAS[era].vol * vol, ac.currentTime + 0.35); } catch (_) {}
-        noteIdx = 0; nextT = ac.currentTime + 0.05;
-        (ac.state === 'suspended' ? ac.resume() : Promise.resolve()).then(() => sched());
+        if (!current) return;
+        current.play().catch(() => {});
+        fade(current, targetVol, 350);
       },
       setVolume(v) {
-        vol = Math.max(0, Math.min(1, v));
-        if (master && ac && era) {
-          try { master.gain.setValueAtTime(master.gain.value, ac.currentTime); master.gain.linearRampToValueAtTime(ERAS[era].vol * vol, ac.currentTime + 0.08); } catch (_) {}
-        }
+        targetVol = Math.max(0, Math.min(1, v));
+        if (current) try { current.volume = targetVol; } catch (_) {}
       },
-      toggle()    { muted ? this.resume() : this.pause(); },
-      getLabel()  { return era ? ERAS[era].label : ''; },
-      isPlaying() { return !!ac && !muted; },
+      toggle()    { current && !current.paused ? this.pause() : this.resume(); },
+      getLabel()  { return currentLabel; },
+      isPlaying() { return !!current && !current.paused; },
     };
   })();
 
