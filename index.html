@@ -313,6 +313,26 @@
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       border-radius: 0 0 4px 4px; letter-spacing: .02em;
     }
+    .card-cover-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center top;
+    }
+    .card-logo-img {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -60%);
+      width: 80%; max-height: 45%; object-fit: contain;
+      filter: brightness(1.15);
+    }
+    .top10-cover-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center top;
+    }
+    .top10-logo-img {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -60%);
+      width: 80%; max-height: 30%; object-fit: contain;
+      filter: brightness(1.15);
+    }
 
     /* ── CARD HOVER POPUP ────────────────── */
     #card-popup {
@@ -875,7 +895,7 @@
       <h2 class="home-hero-title">Akshaya's Life</h2>
       <div class="home-hero-badges">
         <span class="hh-match">99% Match</span>
-        <span class="hh-badge">2006</span>
+        <span class="hh-badge">2008</span>
         <span class="hh-badge">1 Season</span>
         <span class="hh-badge">6 Episodes</span>
         <span class="hh-badge">HD</span>
@@ -1015,7 +1035,7 @@
       <h2 class="hero-title">Akshaya's Life</h2>
       <div class="hero-meta">
         <span class="hero-match">99% Match</span>
-        <span class="hero-year">2006–2023</span>
+        <span class="hero-year">2008–2026</span>
         <span class="hero-badge">6 Phases</span>
         <span class="hero-badge">TV-G</span>
         <span class="hero-badge">HD</span>
@@ -1182,7 +1202,7 @@
      EPISODES DATA
   ═══════════════════════════════════════ */
   const EPISODES = [
-    { n:1, age:2,  ageLabel:'Ages 0–3',  year:'2006–2011', title:'The Beginning',       emoji:'🍼', gradient:'linear-gradient(135deg,#667eea 0%,#764ba2 100%)', runtime:'30m', genres:['Heartwarming','Family'],       desc:'The world welcomes its newest and most important arrival. From first breath to first words to first stubborn steps — the opening chapter of something extraordinary.', thumbnail:'photos/phase1/p1_18.jpg', photos:['photos/phase1/p1_01.jpg','photos/phase1/p1_02.jpg','photos/phase1/p1_03.jpg','photos/phase1/p1_04.jpg','photos/phase1/p1_05.jpg','photos/phase1/p1_06.jpg','photos/phase1/p1_10.jpg','photos/phase1/p1_11.jpg','photos/phase1/p1_15.jpg','photos/phase1/p1_18.jpg','photos/phase1/p1_19.jpg','photos/phase1/p1_20.jpg','photos/phase1/p1_21.jpg','photos/phase1/p1_31.jpg','photos/phase1/p1_33.jpg','photos/phase1/p1_34.jpg','photos/phase1/p4_39.jpg','photos/phase1/p5_60.jpg','photos/phase1/p5_61.png'], video:null },
+    { n:1, age:2,  ageLabel:'Ages 0–3',  year:'2008–2011', title:'The Beginning',       emoji:'🍼', gradient:'linear-gradient(135deg,#667eea 0%,#764ba2 100%)', runtime:'30m', genres:['Heartwarming','Family'],       desc:'The world welcomes its newest and most important arrival. From first breath to first words to first stubborn steps — the opening chapter of something extraordinary.', thumbnail:'photos/phase1/p1_18.jpg', photos:['photos/phase1/p1_01.jpg','photos/phase1/p1_02.jpg','photos/phase1/p1_03.jpg','photos/phase1/p1_04.jpg','photos/phase1/p1_05.jpg','photos/phase1/p1_06.jpg','photos/phase1/p1_10.jpg','photos/phase1/p1_11.jpg','photos/phase1/p1_15.jpg','photos/phase1/p1_18.jpg','photos/phase1/p1_19.jpg','photos/phase1/p1_20.jpg','photos/phase1/p1_21.jpg','photos/phase1/p1_31.jpg','photos/phase1/p1_33.jpg','photos/phase1/p1_34.jpg','photos/phase1/p4_39.jpg','photos/phase1/p5_60.jpg','photos/phase1/p5_61.png'], video:null },
     { n:2, age:6,  ageLabel:'Ages 4–7',  year:'2012–2014', title:'Little Spark',        emoji:'✨', gradient:'linear-gradient(135deg,#fa709a 0%,#fee140 100%)', runtime:'30m', genres:['Adventure','Discovery'],      desc:'Every garden is a jungle and every puddle is an ocean. Armed with imagination and absolutely zero fear, childhood arrives in full colour — loud, joyful, and unstoppable.', thumbnail:'photos/phase2/p2_10.jpg', photos:['photos/phase2/p2_01.jpg','photos/phase2/p2_02.jpg','photos/phase2/p2_03.jpg','photos/phase2/p2_04.jpg','photos/phase2/p2_05.jpg','photos/phase2/p2_06.jpg','photos/phase2/p2_08.jpg','photos/phase2/p2_09.jpg','photos/phase2/p2_10.jpg','photos/phase2/p2_11.jpg','photos/phase2/p2_12.jpg','photos/phase2/p2_13.jpg','photos/phase2/p2_14.jpg','photos/phase2/p2_15.jpg','photos/phase2/p2_16.jpg','photos/phase2/p2_17.jpg','photos/phase2/p2_18.jpg','photos/phase2/p2_19.jpg','photos/phase2/p2_20.jpg','photos/phase2/p2_21.jpg','photos/phase2/p2_38.jpg','photos/phase2/p2_171.jpg','photos/phase2/p4_10.jpg','photos/phase2/p4_17.jpg','photos/phase2/p4_18.jpg'], video:null },
     { n:3, age:9,  ageLabel:'Ages 8–11', year:'2014–2017', title:'School of Life',      emoji:'🎒', gradient:'linear-gradient(135deg,#43e97b 0%,#38f9d7 100%)', runtime:'30m', genres:['Growth','Friendship'],        desc:'New classrooms, new best friends, new ambitions. A growing sense that she might just be very, very good at things — and a complete lack of patience for being told otherwise.', thumbnail:'photos/phase3/p3_35.jpg', photos:['photos/phase3/p3_02.jpg','photos/phase3/p3_03.jpg','photos/phase3/p3_04.jpg','photos/phase3/p3_05.jpg','photos/phase3/p3_06.jpg','photos/phase3/p3_07.jpg','photos/phase3/p3_08.jpg','photos/phase3/p3_10.jpg','photos/phase3/p3_11.jpg','photos/phase3/p3_13.jpg','photos/phase3/p3_15.jpg','photos/phase3/p3_17.jpg','photos/phase3/p3_18.jpg','photos/phase3/p3_20.jpg','photos/phase3/p3_21.jpg','photos/phase3/p3_23.jpg','photos/phase3/p3_24.jpg','photos/phase3/p3_25.jpg','photos/phase3/p3_26.jpg','photos/phase3/p3_27.jpg','photos/phase3/p3_29.jpg','photos/phase3/p3_30.jpg','photos/phase3/p3_32.jpg','photos/phase3/p3_34.jpg','photos/phase3/p3_35.jpg','photos/phase3/p3_36.jpg','photos/phase3/p3_37.jpg','photos/phase3/p3_38.jpg','photos/phase3/p3_39.jpg','photos/phase3/p3_40.jpg','photos/phase3/p3_41.jpg','photos/phase3/p3_42.jpg','photos/phase3/p3_43.jpg'], video:null },
     { n:4, age:12, ageLabel:'Ages 12–14',year:'2018–2020', title:'Finding Her Voice',   emoji:'🎵', gradient:'linear-gradient(135deg,#e0c3fc 0%,#8ec5fc 100%)', runtime:'30m', genres:['Identity','Music'],           desc:'A playlist forms. A style emerges. The world gets bigger and more complicated all at once — and somewhere in the middle of it all, she figures out exactly who she is.', thumbnail:'photos/phase4/p4_05.jpg', photos:['photos/phase4/p4_01.jpg','photos/phase4/p4_02.jpg','photos/phase4/p4_03.jpg','photos/phase4/p4_04.jpg','photos/phase4/p4_05.jpg','photos/phase4/p4_06.jpg','photos/phase4/p4_07.jpg','photos/phase4/p4_11.jpg','photos/phase4/p4_12.jpg','photos/phase4/p4_13.jpg','photos/phase4/p4_15.jpg','photos/phase4/p4_16.jpg','photos/phase4/p4_19.jpg','photos/phase4/p4_21.jpg','photos/phase4/p4_22.jpg','photos/phase4/p4_26.jpg','photos/phase4/p4_27.jpg','photos/phase4/p4_28.jpg','photos/phase4/p4_30.jpg','photos/phase4/p4_31.jpg','photos/phase4/p4_32.jpg','photos/phase4/p4_33.jpg','photos/phase4/p4_34.jpg','photos/phase4/p4_36.jpg','photos/phase4/p4_37.jpg','photos/phase4/p4_38.jpg','photos/phase4/p4_40.jpg','photos/phase4/p4_43.jpg','photos/phase4/p4_44.jpg','photos/phase4/p4_45.jpg','photos/phase4/p4_46.jpg','photos/phase4/p4_48.jpg','photos/phase4/p4_49.jpg','photos/phase4/p4_50.jpg','photos/phase4/p4_53.jpg','photos/phase4/p4_55.jpg','photos/phase4/p4_57.jpg','photos/phase4/p4_58.jpg','photos/phase4/p4_59.jpg','photos/phase4/p4_61.jpg','photos/phase4/p4_62.jpg'], video:null },
@@ -1570,15 +1590,15 @@
      HOME BROWSE — DATA & LOGIC
   ═══════════════════════════════════════ */
   const FAKE_SHOWS = [
-    { id:'stranger', title:'Stranger Things',           year:2016, rating:'TV-14', seasons:'4 Seasons', match:97, emoji:'🔦', gradient:'linear-gradient(135deg,#1a1a2e,#16213e)', genres:['Sci-Fi','Horror','Drama'],     desc:"A group of kids in Hawkins uncover a secret government lab, supernatural creatures, and mind-bending mysteries in their small town." },
-    { id:'gossip',   title:'Gossip Girl',               year:2007, rating:'TV-14', seasons:'6 Seasons', match:96, emoji:'💋', gradient:'linear-gradient(135deg,#1a0a2e,#4a1a5e)', genres:['Drama','Romance','Teen'],      desc:"An anonymous blogger chronicles the scandalous lives of Manhattan's elite Upper East Side teens. XOXO, Gossip Girl." },
-    { id:'manifest', title:'Manifest',                  year:2018, rating:'TV-14', seasons:'4 Seasons', match:94, emoji:'✈️', gradient:'linear-gradient(135deg,#0a1a3e,#1a3a6e)', genres:['Mystery','Drama','Sci-Fi'],    desc:"Passengers of a flight that vanished for five years return to find the world has moved on — and discover they share strange, urgent callings." },
-    { id:'tsip',     title:'The Summer I Turned Pretty', year:2022, rating:'TV-14', seasons:'3 Seasons', match:95, emoji:'☀️', gradient:'linear-gradient(135deg,#7a2a0a,#c06820)', genres:['Romance','Coming of Age'],    desc:"A girl spends the summer at Cousins Beach caught in a complicated love triangle, navigating old friendships and what it truly means to grow up." },
-    { id:'monk',     title:'Monk',                      year:2002, rating:'TV-PG',  seasons:'8 Seasons', match:93, emoji:'🔍', gradient:'linear-gradient(135deg,#0a1a0a,#1a3a1a)', genres:['Mystery','Comedy','Drama'],   desc:"An obsessive-compulsive detective with an extraordinary eye for detail solves seemingly impossible crimes while searching for his wife's killer." },
+    { id:'stranger', title:'Stranger Things',           year:2016, rating:'TV-14', seasons:'4 Seasons', match:97, emoji:'🔦', gradient:'linear-gradient(135deg,#1a1a2e,#16213e)', genres:['Sci-Fi','Horror','Drama'],     desc:"A group of kids in Hawkins uncover a secret government lab, supernatural creatures, and mind-bending mysteries in their small town.",  thumbnail:'photos/shows/stranger.jpg' },
+    { id:'gossip',   title:'Gossip Girl',               year:2007, rating:'TV-14', seasons:'6 Seasons', match:96, emoji:'💋', gradient:'linear-gradient(135deg,#1a0a2e,#4a1a5e)', genres:['Drama','Romance','Teen'],      desc:"An anonymous blogger chronicles the scandalous lives of Manhattan's elite Upper East Side teens. XOXO, Gossip Girl.",                  thumbnail:'photos/shows/gossip.png' },
+    { id:'manifest', title:'Manifest',                  year:2018, rating:'TV-14', seasons:'4 Seasons', match:94, emoji:'✈️', gradient:'linear-gradient(135deg,#0a1a3e,#1a3a6e)', genres:['Mystery','Drama','Sci-Fi'],    desc:"Passengers of a flight that vanished for five years return to find the world has moved on — and discover they share strange, urgent callings.", logo:'photos/shows/manifest.png' },
+    { id:'tsip',     title:'The Summer I Turned Pretty', year:2022, rating:'TV-14', seasons:'3 Seasons', match:95, emoji:'☀️', gradient:'linear-gradient(135deg,#7a2a0a,#c06820)', genres:['Romance','Coming of Age'],    desc:"A girl spends the summer at Cousins Beach caught in a complicated love triangle, navigating old friendships and what it truly means to grow up.", thumbnail:'photos/shows/tsip.png' },
+    { id:'monk',     title:'Monk',                      year:2002, rating:'TV-PG',  seasons:'8 Seasons', match:93, emoji:'🔍', gradient:'linear-gradient(135deg,#0a1a0a,#1a3a1a)', genres:['Mystery','Comedy','Drama'],   desc:"An obsessive-compulsive detective with an extraordinary eye for detail solves seemingly impossible crimes while searching for his wife's killer.", thumbnail:'photos/shows/monk.jpg' },
   ];
 
   const AKSHAYA_SHOW = {
-    id:'akshaya', title:"Akshaya's Life", year:2006, rating:'TV-G', seasons:'1 Season',
+    id:'akshaya', title:"Akshaya's Life", year:2008, rating:'TV-G', seasons:'1 Season',
     match:99, emoji:'✨', gradient:'linear-gradient(135deg,#E50914,#7a0000)',
     genres:['Heartwarming','Coming of Age','Family'],
     desc:'Eighteen years. Eighteen chapters. One extraordinary human being growing up and lighting up every room she walks into.'
@@ -1622,9 +1642,14 @@
     div.setAttribute('aria-label', show.title);
     const bar = (isAkshaya && progressPct > 0)
       ? `<div class="card-progress-bar" style="width:${progressPct}%"></div>` : '';
+    const inner = show.thumbnail
+      ? `<img class="card-cover-img" src="${show.thumbnail}" alt="${show.title}" loading="lazy">`
+      : show.logo
+        ? `<img class="card-logo-img" src="${show.logo}" alt="${show.title}" loading="lazy">`
+        : `<span class="card-emoji">${show.emoji}</span>`;
     div.innerHTML = `
       <div class="card-thumb" style="background:${show.gradient}">
-        <span class="card-emoji">${show.emoji}</span>
+        ${inner}
         <div class="card-title-bar">${show.title}</div>
         ${bar}
       </div>`;
@@ -1638,10 +1663,15 @@
     wrap.dataset.showId = show.id;
     wrap.setAttribute('role', 'button'); wrap.setAttribute('tabindex', '0');
     wrap.setAttribute('aria-label', `#${num} ${show.title}`);
+    const inner = show.thumbnail
+      ? `<img class="top10-cover-img" src="${show.thumbnail}" alt="${show.title}" loading="lazy">`
+      : show.logo
+        ? `<img class="top10-logo-img" src="${show.logo}" alt="${show.title}" loading="lazy">`
+        : `<span class="top10-show-emoji">${show.emoji}</span>`;
     wrap.innerHTML = `
       <span class="top10-num-bg">${num}</span>
       <div class="top10-card-inner" style="background:${show.gradient}">
-        <span class="top10-show-emoji">${show.emoji}</span>
+        ${inner}
         <div class="top10-show-title">${show.title}</div>
       </div>`;
     return wrap;
