@@ -2315,8 +2315,13 @@
       return;
     }
     const ep = EPISODES[next];
-    $plAutoThumb.style.background = ep.gradient;
-    $plAutoThumb.innerHTML = `<span style="font-size:36px">${ep.emoji}</span>`;
+    if (ep.thumbnail) {
+      $plAutoThumb.style.background = `url(${ep.thumbnail}) center/cover no-repeat`;
+      $plAutoThumb.innerHTML = '';
+    } else {
+      $plAutoThumb.style.background = ep.gradient;
+      $plAutoThumb.innerHTML = `<span style="font-size:36px">${ep.emoji}</span>`;
+    }
     $plAutoLabel.textContent = 'Next Episode';
     $plAutoTitle.textContent = ep.title;
     $plRing.style.display = '';
