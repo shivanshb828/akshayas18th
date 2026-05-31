@@ -2317,14 +2317,7 @@
 
   function showAutoNext() {
     const next = plEpIdx + 1;
-    if (next >= EPISODES.length) {
-      $plAutoLabel.textContent  = 'Series complete!';
-      $plAutoTitle.textContent  = 'All 6 phases watched 🎉';
-      $plRing.style.display     = 'none';
-      $plCdNum.style.display    = 'none';
-      $plAutoCard.classList.add('visible');
-      return;
-    }
+    if (next >= EPISODES.length) return;
     const ep = EPISODES[next];
     if (ep.thumbnail) {
       $plAutoThumb.style.background = `url(${ep.thumbnail}) center/cover no-repeat`;
