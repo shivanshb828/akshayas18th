@@ -2108,7 +2108,9 @@
       stop() {
         if (!current) return;
         const a = current; current = null;
-        fade(a, 0, 800, () => { a.pause(); a.currentTime = 0; });
+        clearInterval(fadeTimer);
+        try { a.volume = 0; } catch (_) {}
+        setTimeout(() => { try { a.pause(); a.currentTime = 0; } catch (_) {} }, 50);
       },
       pause() {
         if (!current || current.paused) return;
